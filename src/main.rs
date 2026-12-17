@@ -1,4 +1,5 @@
-use freya::prelude::*;
+use freya::{prelude::*, router::*};
+use front_bdn::Route;
 
 fn main() {
     launch(
@@ -23,6 +24,6 @@ impl App {
 
 impl Component for App {
     fn render(&self) -> impl IntoElement {
-        rect().expanded().child("LOL")
+        Router::<Route>::new(|| RouterConfig::default().with_initial_path(Route::Login))
     }
 }
