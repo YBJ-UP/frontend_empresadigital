@@ -1243,6 +1243,7 @@ dependencies = [
  "freya-core",
  "freya-edit",
  "freya-engine",
+ "freya-icons",
  "freya-markdown",
  "freya-metrics-plugin",
  "freya-router",
@@ -1365,6 +1366,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f26322747de63199e99dd380506127cb502fb2af221a8323195db29690cef98d"
 dependencies = [
  "freya-skia-safe",
+]
+
+[[package]]
+name = "freya-icons"
+version = "0.5.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a08670e82e52528abc4f5e96bac1c5bbae5faf7a3e89ba32674971172e077195"
+dependencies = [
+ "bytes",
 ]
 
 [[package]]
