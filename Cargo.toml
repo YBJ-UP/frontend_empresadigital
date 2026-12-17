@@ -1,0 +1,8 @@
+[package]
+name = "front_bdn"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+freya = "0.5.4"
+reqwest = "0.13.5"
