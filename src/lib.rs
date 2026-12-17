@@ -9,6 +9,10 @@ pub mod views {
     pub mod login;
 }
 
+pub mod api {
+    pub mod errors;
+}
+
 #[derive(Routable, Clone, PartialEq)]
 #[rustfmt::skip]
 pub enum Route {
