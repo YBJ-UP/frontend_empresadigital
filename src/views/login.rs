@@ -12,24 +12,30 @@ impl Component for Login {
             .expanded()
             .child(
                 rect()
-                    .padding(15.)
-                    .min_height(Size::px(200.))
-                    .min_width(Size::px(200.))
-                    .background((12, 100, 12))
-                    .center()
-                    .rounded()
+                    .padding(45.)
+                    .height(Size::px(375.))
+                    .width(Size::px(400.))
+                    .background((21, 38, 58))
+                    .rounded_xl()
+                    .cross_align(Alignment::Center)
                     .color(Color::WHITE)
-                    .child("Iniciar sesión"),
+                    .font_size(36.)
+                    .font_weight(600)
+                    .child("Panel de servicio"),
             )
             .child(
                 rect()
-                    .padding(15.)
-                    .min_height(Size::px(200.))
-                    .min_width(Size::px(200.))
+                    .padding(45.)
+                    .height(Size::px(375.))
+                    .width(Size::px(475.))
                     .background(Color::WHITE)
-                    .center()
-                    .rounded()
-                    .child("Iniciar sesión"),
+                    .rounded_xl()
+                    .child(label().text("Iniciar sesión").font_weight(600))
+                    .child(
+                        label()
+                            .text("Acceso solo para personal de la empresa")
+                            .font_size(12.),
+                    ),
             )
     }
 }
