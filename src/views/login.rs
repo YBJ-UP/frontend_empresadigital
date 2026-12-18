@@ -1,4 +1,6 @@
-use freya::{icons, prelude::*};
+use freya::{icons, prelude::*, router::RouterContext};
+
+use crate::Route;
 
 #[derive(PartialEq)]
 pub struct Login;
@@ -125,7 +127,10 @@ impl Component for Login {
                                         .background((15, 118, 110))
                                         .hover_background((11, 92, 85))
                                         .width(Size::Fill)
-                                        .child("Entrar"),
+                                        .child("Entrar")
+                                        .on_press(|_| {
+                                            RouterContext::get().replace(Route::Home);
+                                        }),
                                 ),
                         ),
                 ),
