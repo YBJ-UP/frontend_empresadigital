@@ -12,19 +12,21 @@ impl Component for DashboardLayout {
     fn render(&self) -> impl freya::prelude::IntoElement {
         rect()
             .expanded()
+            .horizontal()
             .child(
                 rect()
                     .height(Size::Fill)
                     .background((21, 38, 58))
                     .width(Size::px(230.))
                     .padding(16.)
-                    .spacing(12.)
+                    .spacing(6.)
                     .child(
                         label()
                             .text("Panel de servicio")
                             .color(Color::WHITE)
                             .font_size(24.)
-                            .font_weight(600),
+                            .font_weight(600)
+                            .margin(Gaps::new_symmetric(24., 0.)),
                     )
                     .children([("Inicio", Route::Home), ("Ventas", Route::Sales)].map(
                         move |(title, route)| {
@@ -34,6 +36,7 @@ impl Component for DashboardLayout {
                                 } else {
                                     Color::TRANSPARENT
                                 })
+                                .hover_background((35, 48, 70))
                                 .on_press(move |_| {
                                     let _ = RouterContext::get().push(route.clone());
                                 })
