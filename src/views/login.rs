@@ -129,7 +129,7 @@ impl Component for Login {
                                         .width(Size::Fill)
                                         .child("Entrar")
                                         .on_press(|_| {
-                                            RouterContext::get().replace(Route::Home);
+                                            let _ = RouterContext::get().replace(Route::Home);
                                         }),
                                 ),
                         ),
