@@ -1,6 +1,9 @@
 use crate::{
     layout::{app_layout::AppLayout, dashboard_layout::DashboardLayout},
-    views::{dashboard_home::Home, login::Login},
+    views::{
+        dashboard::{dashboard_home::Home, sales::Sales},
+        login::Login,
+    },
 };
 use freya::router::*;
 
@@ -10,7 +13,10 @@ pub mod layout {
 }
 
 pub mod views {
-    pub mod dashboard_home;
+    pub mod dashboard {
+        pub mod dashboard_home;
+        pub mod sales;
+    }
     pub mod login;
 }
 
@@ -27,5 +33,7 @@ pub enum Route {
         #[nest("/dashboard")]
             #[layout(DashboardLayout)]
                 #[route("/")]
-                Home
+                Home,
+                #[route("/sales")]
+                Sales
 }
