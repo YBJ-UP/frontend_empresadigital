@@ -1,11 +1,6 @@
 use freya::{
-    elements::{
-        extensions::{BackgroundExt, ChildrenExt, ContainerSizeExt},
-        rect::rect,
-    },
-    prelude::Component,
-    router::Outlet,
-    torin::size::Size,
+    prelude::*,
+    router::{Outlet, RouterContext},
 };
 
 use crate::Route;
@@ -21,7 +16,36 @@ impl Component for DashboardLayout {
                 rect()
                     .height(Size::Fill)
                     .background((21, 38, 58))
-                    .width(Size::px(120.)),
+                    .width(Size::px(230.))
+                    .padding(16.)
+                    .spacing(12.)
+                    .child(
+                        label()
+                            .text("Panel de servicio")
+                            .color(Color::WHITE)
+                            .font_size(24.)
+                            .font_weight(600),
+                    )
+                    .children([("Inicio", Route::Home), ("Ventas", Route::Sales)].map(
+                        move |(title, route)| {
+                            SideBarItem::new()
+                                .background(if RouterContext::get().current::<Route>() == route {
+                                    Color::from_rgb(34, 53, 85)
+                                } else {
+                                    Color::TRANSPARENT
+                                })
+                                .on_press(move |_| {
+                                    let _ = RouterContext::get().push(route.clone());
+                                })
+                                .child(
+                                    label()
+                                        .text(title)
+                                        .font_weight(600)
+                                        .font_size(16.)
+                                        .color(Color::WHITE),
+                                )
+                        },
+                    )),
             )
             .child(Outlet::<Route>::new())
     }
