@@ -119,19 +119,19 @@ impl Component for Login {
                                                 }),
                                         )
                                         .width(Size::Fill),
-                                )
-                                .child(
-                                    Button::new()
-                                        .filled()
-                                        .expanded()
-                                        .background((15, 118, 110))
-                                        .hover_background((11, 92, 85))
-                                        .width(Size::Fill)
-                                        .child("Entrar")
-                                        .on_press(|_| {
-                                            let _ = RouterContext::get().replace(Route::Home);
-                                        }),
                                 ),
+                        )
+                        .child(
+                            Button::new()
+                                .filled()
+                                .expanded()
+                                .background((15, 118, 110))
+                                .hover_background((11, 92, 85))
+                                .width(Size::Fill)
+                                .child("Entrar")
+                                .on_press(|_| {
+                                    let _ = RouterContext::get().replace(Route::Home);
+                                }),
                         ),
                 ),
         )
