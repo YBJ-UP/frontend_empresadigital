@@ -1,7 +1,11 @@
 use crate::{
     layout::{app_layout::AppLayout, dashboard_layout::DashboardLayout},
     views::{
-        dashboard::{dashboard_home::Home, sales::Sales},
+        dashboard::{
+            clients::Clients, dashboard_home::Home, departments::Departments, employees::Employees,
+            internal::Internal, offices::Offices, packages::Packages, sales::Sales,
+            services::Services,
+        },
         login::Login,
     },
 };
@@ -14,8 +18,15 @@ pub mod layout {
 
 pub mod views {
     pub mod dashboard {
+        pub mod clients;
         pub mod dashboard_home;
+        pub mod departments;
+        pub mod employees;
+        pub mod internal;
+        pub mod offices;
+        pub mod packages;
         pub mod sales;
+        pub mod services;
     }
     pub mod login;
 }
@@ -35,5 +46,19 @@ pub enum Route {
                 #[route("/")]
                 Home,
                 #[route("/sales")]
-                Sales
+                Sales,
+                #[route("/clients")]
+                Clients,
+                #[route("/services")]
+                Services,
+                #[route("/packages")]
+                Packages,
+                #[route("/offices")]
+                Offices,
+                #[route("/departments")]
+                Departments,
+                #[route("/employees")]
+                Employees,
+                #[route("/internal")]
+                Internal
 }
