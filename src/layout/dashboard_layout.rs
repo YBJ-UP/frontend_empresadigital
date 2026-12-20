@@ -50,6 +50,6 @@ impl Component for DashboardLayout {
                         },
                     )),
             )
-            .child(Outlet::<Route>::new())
+            .child(rect().padding(40.).child(Outlet::<Route>::new()))
     }
 }
