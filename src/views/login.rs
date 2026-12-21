@@ -8,8 +8,8 @@ pub struct Login;
 impl Component for Login {
     fn render(&self) -> impl freya::prelude::IntoElement {
         let mut pw_mode = use_state(InputMode::new_password);
-        let mut correo = use_state(String::new);
-        let mut contrasenna = use_state(String::new);
+        let correo = use_state(String::new);
+        let contrasenna = use_state(String::new);
         rect().center().expanded().child(
             rect()
                 .content(Content::Flex)
@@ -49,11 +49,6 @@ impl Component for Login {
                                 .font_size(24.)
                                 .text("Iniciar sesión"),
                         )
-                        // .child(
-                        //     label()
-                        //         .text("Acceso solo para personal de la empresa")
-                        //         .font_size(12.),
-                        // )
                         .child(
                             rect()
                                 .spacing(6.)
@@ -123,12 +118,18 @@ impl Component for Login {
                         )
                         .child(
                             Button::new()
+                                .enabled(
+                                    !correo.read().trim().is_empty()
+                                        && !contrasenna.read().trim().is_empty(),
+                                )
                                 .filled()
                                 .expanded()
                                 .background((15, 118, 110))
                                 .hover_background((11, 92, 85))
                                 .width(Size::Fill)
-                                .on_press(|_| {
+                                .on_press(move |_| {
+                                    println!("{}", correo.read());
+                                    println!("{}", contrasenna.read());
                                     let _ = RouterContext::get().replace(Route::Home);
                                 })
                                 .child("Entrar"),
