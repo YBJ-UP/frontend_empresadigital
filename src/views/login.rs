@@ -45,9 +45,9 @@ impl Component for Login {
                         .rounded_xl()
                         .child(
                             label()
-                                .text("Iniciar sesión")
                                 .font_weight(600)
-                                .font_size(24.),
+                                .font_size(24.)
+                                .text("Iniciar sesión"),
                         )
                         // .child(
                         //     label()
@@ -128,10 +128,10 @@ impl Component for Login {
                                 .background((15, 118, 110))
                                 .hover_background((11, 92, 85))
                                 .width(Size::Fill)
-                                .child("Entrar")
                                 .on_press(|_| {
                                     let _ = RouterContext::get().replace(Route::Home);
-                                }),
+                                })
+                                .child("Entrar"),
                         ),
                 ),
         )

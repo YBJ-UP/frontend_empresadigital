@@ -22,11 +22,11 @@ impl Component for DashboardLayout {
                     .spacing(6.)
                     .child(
                         label()
-                            .text("Panel de servicio")
                             .color(Color::WHITE)
                             .font_size(24.)
                             .font_weight(600)
                             .margin(Gaps::new_symmetric(24., 0.)),
+                            .text("Panel de servicio")
                     )
                     .children(
                         [
@@ -53,10 +53,10 @@ impl Component for DashboardLayout {
                                 })
                                 .child(
                                     label()
-                                        .text(title)
                                         .font_weight(600)
                                         .font_size(16.)
                                         .color(Color::WHITE),
+                                        .text(title)
                                 )
                         }),
                     ),
