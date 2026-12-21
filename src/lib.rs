@@ -31,6 +31,10 @@ pub mod views {
     pub mod login;
 }
 
+pub mod model {
+    pub mod sales;
+}
+
 pub mod api {
     pub mod errors;
 }
