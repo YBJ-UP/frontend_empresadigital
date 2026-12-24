@@ -10,6 +10,8 @@ pub struct DashboardLayout;
 
 impl Component for DashboardLayout {
     fn render(&self) -> impl freya::prelude::IntoElement {
+        let window = Platform::get().current_window();
+        let size = *window.root_size.read();
         rect()
             .expanded()
             .horizontal()
@@ -20,9 +22,9 @@ impl Component for DashboardLayout {
                     .width(Size::px(230.))
                     .padding(16.)
                     .spacing(6.)
+                    .color(Color::WHITE)
                     .child(
                         label()
-                            .color(Color::WHITE)
                             .font_size(24.)
                             .font_weight(600)
                             .margin(Gaps::new_symmetric(24., 0.))
@@ -53,13 +55,34 @@ impl Component for DashboardLayout {
                                 })
                                 .child(
                                     label()
+                                        .color(Color::WHITE)
                                         .font_weight(600)
                                         .font_size(16.)
-                                        .color(Color::WHITE)
                                         .text(title),
                                 )
                         }),
-                    ),
+                    )
+                    .maybe(size.width > 500., |e| {
+                        e.child(
+                            rect()
+                                .expanded()
+                                .vertical()
+                                .content(Content::Flex)
+                                .child(rect().height(Size::flex(1.)))
+                                .child(label().font_weight(600).text("COSA TEMPORAL"))
+                                .child(
+                                    label()
+                                        .width(Size::Fill)
+                                        .font_weight(600)
+                                        .a11y_focusable(true)
+                                        .cursor(CursorIcon::Pointer)
+                                        .on_press(move |_| {
+                                            let _ = RouterContext::get().replace(Route::Login);
+                                        })
+                                        .text("Cerrar sesión"),
+                                ),
+                        )
+                    }),
             )
             .child(rect().padding(40.).child(Outlet::<Route>::new()))
     }
