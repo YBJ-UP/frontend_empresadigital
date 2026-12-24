@@ -11,6 +11,8 @@ use crate::{
 };
 use freya::router::*;
 
+pub mod channel;
+
 pub mod layout {
     pub mod app_layout;
     pub mod dashboard_layout;
