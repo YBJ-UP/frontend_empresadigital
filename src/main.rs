@@ -5,6 +5,8 @@ fn main() {
     launch(
         LaunchConfig::new().with_window(
             WindowConfig::new(App::new)
+                .with_min_size(360., 700.)
+                .with_size(600., 900.)
                 .with_app_id("empresadigital")
                 .with_title("Empresa"),
         ),
