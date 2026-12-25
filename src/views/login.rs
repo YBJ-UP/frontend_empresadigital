@@ -3,6 +3,7 @@ use freya::{icons, prelude::*, radio::use_radio, router::RouterContext};
 use crate::{
     Route,
     channel::{AppChannel, WindowSize},
+    model::login::LoginBody,
 };
 
 #[derive(Default, PartialEq)]
@@ -159,12 +160,12 @@ impl Component for Login {
                                 .width(Size::Fill)
                                 .on_press(move |_| {
                                     *status.write() = Status::Loading;
-                                    println!("{}", correo.read());
-                                    println!("{}", contrasenna.read());
+                                    let body = LoginBody::new()
+                                        .email(correo.read().clone())
+                                        .password(contrasenna.read().clone());
+                                    dbg!(body);
                                     spawn(async move {
-                                        println!("A mimir");
                                         tokio::time::sleep(std::time::Duration::from_secs(2)).await;
-                                        println!("HELP");
                                         *status.write() = Status::Ok;
                                     });
                                 })

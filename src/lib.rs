@@ -34,6 +34,7 @@ pub mod views {
 }
 
 pub mod model {
+    pub mod login;
     pub mod sales;
 }
 
