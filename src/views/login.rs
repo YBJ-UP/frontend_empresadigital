@@ -1,8 +1,14 @@
-use freya::{icons, prelude::*, radio::use_radio, router::RouterContext};
+use freya::{
+    icons,
+    prelude::*,
+    radio::{RadioReducer, use_radio},
+    router::RouterContext,
+};
 
 use crate::{
     Route,
-    channel::{AppChannel, WindowSize},
+    api::requests::auth,
+    channel::{AppActions, AppChannel, WindowSize},
     model::login::LoginBody,
 };
 
@@ -19,7 +25,7 @@ pub struct Login;
 
 impl Component for Login {
     fn render(&self) -> impl IntoElement {
-        let radio = use_radio(AppChannel::State);
+        let mut radio = use_radio(AppChannel::State);
         let reader = radio.read();
 
         if reader.get_token().is_some() {
@@ -163,10 +169,17 @@ impl Component for Login {
                                     let body = LoginBody::new()
                                         .email(correo.read().clone())
                                         .password(contrasenna.read().clone());
-                                    dbg!(body);
+                                    dbg!(&body);
+                                    let url = radio.read().get_url();
                                     spawn(async move {
-                                        tokio::time::sleep(std::time::Duration::from_secs(2)).await;
-                                        *status.write() = Status::Ok;
+                                        let result = auth(url, &body).await;
+
+                                        match result {
+                                            Ok(token) => {
+                                                radio.apply(AppActions::SetToken(token));
+                                            }
+                                            Err(e) => *status.write() = Status::Error(e),
+                                        }
                                     });
                                 })
                                 .child(match *status.read() {

@@ -15,7 +15,7 @@ pub struct AppLayout;
 impl Component for AppLayout {
     fn render(&self) -> impl freya::prelude::IntoElement {
         use_init_theme(light_theme);
-        use_init_radio_station::<AppState, AppChannel>(AppState::default);
+        use_init_radio_station::<AppState, AppChannel>(AppState::new);
         let window = Platform::get().current_window();
         let size = *window.root_size.read();
         let mut radio = use_radio(AppChannel::State);

@@ -24,15 +24,30 @@ impl WindowSize {
 pub struct AppState {
     token: Option<String>,
     email: Option<String>,
+    api_url: &'static str,
     window_size: WindowSize,
 }
 
 impl AppState {
+    pub fn new() -> Self {
+        Self {
+            token: None,
+            email: None,
+            api_url: option_env!("API_URL").unwrap_or({
+                println!("No se especificó el URL de la API.\nUsando localhost.");
+                "http://localhost:3000"
+            }),
+            window_size: WindowSize::default(),
+        }
+    }
     pub fn is_size(&self, size: WindowSize) -> bool {
         self.window_size == size
     }
     pub fn get_token(&self) -> Option<String> {
         self.token.clone()
+    }
+    pub fn get_url(&self) -> &'static str {
+        self.api_url
     }
 }
 

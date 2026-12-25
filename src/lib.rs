@@ -40,6 +40,7 @@ pub mod model {
 
 pub mod api {
     pub mod errors;
+    pub mod requests;
 }
 
 #[derive(Routable, Clone, PartialEq)]
