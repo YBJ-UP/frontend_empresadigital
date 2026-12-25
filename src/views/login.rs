@@ -1,17 +1,17 @@
-use freya::{icons, prelude::*, router::RouterContext};
+use freya::{icons, prelude::*, radio::use_radio, router::RouterContext};
 
-use crate::Route;
+use crate::{
+    Route,
+    channel::{AppChannel, WindowSize},
+};
 
 #[derive(PartialEq)]
 pub struct Login;
 
 impl Component for Login {
     fn render(&self) -> impl IntoElement {
-        let window = Platform::get().current_window();
-        let size = *window.root_size.read();
-        let large_sized = size.width >= 900.;
-        let medium_sized = size.width < 900.;
-        let small_sized = size.width < 500.;
+        let radio = use_radio(AppChannel::State);
+        let reader = radio.read();
         let mut pw_mode = use_state(InputMode::new_password);
         let correo = use_state(String::new);
         let contrasenna = use_state(String::new);
@@ -27,7 +27,7 @@ impl Component for Login {
                         .x(6.)
                         .color(Color::BLACK),
                 )
-                .maybe(large_sized, |e| {
+                .maybe(reader.is_size(WindowSize::Large), |e| {
                     e.child(
                         rect()
                             .padding(45.)
@@ -46,8 +46,12 @@ impl Component for Login {
                     rect()
                         .padding(45.)
                         .height(Size::px(375.))
-                        .maybe(small_sized, |e| e.width(Size::px(275.)))
-                        .maybe(!small_sized, |e| e.width(Size::px(475.)))
+                        .maybe(reader.is_size(WindowSize::Small), |e| {
+                            e.width(Size::px(275.))
+                        })
+                        .maybe(!reader.is_size(WindowSize::Small), |e| {
+                            e.width(Size::px(475.))
+                        })
                         .background(Color::WHITE)
                         .spacing(20.)
                         .rounded_xl()

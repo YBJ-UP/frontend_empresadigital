@@ -1,17 +1,20 @@
 use freya::{
     prelude::*,
+    radio::use_radio,
     router::{Outlet, RouterContext},
 };
 
-use crate::Route;
+use crate::{
+    Route,
+    channel::{AppChannel, WindowSize},
+};
 
 #[derive(PartialEq)]
 pub struct DashboardLayout;
 
 impl Component for DashboardLayout {
     fn render(&self) -> impl freya::prelude::IntoElement {
-        let window = Platform::get().current_window();
-        let size = *window.root_size.read();
+        let radio = use_radio(AppChannel::State);
         rect()
             .expanded()
             .horizontal()
@@ -62,7 +65,7 @@ impl Component for DashboardLayout {
                                 )
                         }),
                     )
-                    .maybe(size.width > 500., |e| {
+                    .maybe(!radio.read().is_size(WindowSize::Small), |e| {
                         e.child(
                             rect()
                                 .expanded()

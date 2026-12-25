@@ -1,11 +1,23 @@
-use freya::radio::*;
+use freya::{radio::*, torin::geometry::Size2D};
 
-#[derive(Default, PartialEq, Eq)]
+#[derive(Default, PartialEq, Eq, Clone)]
 pub enum WindowSize {
     Small,
     Medium,
     #[default]
     Large,
+}
+
+impl WindowSize {
+    pub fn calculate_size(size: Size2D) -> Self {
+        if size.width >= 900. {
+            Self::Large
+        } else if size.width < 500. {
+            Self::Small
+        } else {
+            Self::Medium
+        }
+    }
 }
 
 #[derive(Default, PartialEq, Eq)]
@@ -15,10 +27,17 @@ pub struct AppState {
     window_size: WindowSize,
 }
 
+impl AppState {
+    pub fn is_size(&self, size: WindowSize) -> bool {
+        self.window_size == size
+    }
+}
+
 pub enum AppActions {
     ClearAll,
     SetEmail(String),
     SetToken(String),
+    CalculateSize(Size2D),
 }
 
 #[derive(PartialEq, Eq, Clone, Hash)]
@@ -40,6 +59,7 @@ impl DataReducer for AppState {
             }
             AppActions::SetToken(token) => self.token = Some(token),
             AppActions::SetEmail(email) => self.email = Some(email),
+            AppActions::CalculateSize(s) => self.window_size = WindowSize::calculate_size(s),
         };
         ChannelSelection::Select(AppChannel::State)
     }
