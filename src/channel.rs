@@ -31,6 +31,9 @@ impl AppState {
     pub fn is_size(&self, size: WindowSize) -> bool {
         self.window_size == size
     }
+    pub fn get_token(&self) -> Option<String> {
+        self.token.clone()
+    }
 }
 
 pub enum AppActions {
