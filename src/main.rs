@@ -17,13 +17,11 @@ fn main() {
 }
 
 #[derive(PartialEq)]
-struct App {
-    token: Option<String>,
-}
+struct App;
 
 impl App {
     fn new() -> Self {
-        Self { token: None }
+        Self {}
     }
 }
 
