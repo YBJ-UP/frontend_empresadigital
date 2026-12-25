@@ -1,18 +1,12 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Default, Serialize)]
 pub struct LoginBody {
     email: String,
     password: String,
 }
 
 impl LoginBody {
-    pub fn new() -> Self {
-        Self {
-            email: String::new(),
-            password: String::new(),
-        }
-    }
     pub fn email(mut self, email: String) -> Self {
         self.email = email;
         self
@@ -21,4 +15,10 @@ impl LoginBody {
         self.password = password;
         self
     }
+}
+
+#[derive(Deserialize)]
+pub struct LoginResponse {
+    pub access_token: String,
+    pub token_type: String,
 }

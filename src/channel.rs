@@ -40,6 +40,9 @@ impl AppState {
             window_size: WindowSize::default(),
         }
     }
+    pub fn has_session(&self) -> bool {
+        self.token.is_some() && self.email.is_some()
+    }
     pub fn is_size(&self, size: WindowSize) -> bool {
         self.window_size == size
     }
@@ -48,6 +51,12 @@ impl AppState {
     }
     pub fn get_url(&self) -> &'static str {
         self.api_url
+    }
+    pub fn get_email(&self) -> String {
+        match &self.email {
+            Some(email) => email.clone(),
+            None => "N/A".to_string(),
+        }
     }
 }
 

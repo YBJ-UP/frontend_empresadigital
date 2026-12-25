@@ -1,12 +1,12 @@
 use freya::{
     prelude::*,
-    radio::use_radio,
+    radio::{RadioReducer, use_radio},
     router::{Outlet, RouterContext},
 };
 
 use crate::{
     Route,
-    channel::{AppChannel, WindowSize},
+    channel::{AppActions, AppChannel, WindowSize},
 };
 
 #[derive(PartialEq)]
@@ -14,7 +14,12 @@ pub struct DashboardLayout;
 
 impl Component for DashboardLayout {
     fn render(&self) -> impl freya::prelude::IntoElement {
-        let radio = use_radio(AppChannel::State);
+        let mut radio = use_radio(AppChannel::State);
+
+        if !radio.read().has_session() {
+            let _ = RouterContext::get().replace(Route::Login);
+        }
+
         rect()
             .expanded()
             .horizontal()
@@ -72,17 +77,30 @@ impl Component for DashboardLayout {
                                 .vertical()
                                 .content(Content::Flex)
                                 .child(rect().height(Size::flex(1.)))
-                                .child(label().font_weight(600).text("COSA TEMPORAL"))
+                                .child(label().font_weight(600).text(format!(
+                                    "Sesión iniciada como: {}",
+                                    radio.read().get_email()
+                                )))
                                 .child(
-                                    label()
+                                    Button::new()
                                         .width(Size::Fill)
-                                        .font_weight(600)
-                                        .a11y_focusable(true)
+                                        .padding(Gaps::new_all(0.))
+                                        .background(Color::TRANSPARENT)
+                                        .hover_background((35, 48, 70))
+                                        .border_fill(Color::TRANSPARENT)
                                         .cursor(CursorIcon::Pointer)
                                         .on_press(move |_| {
+                                            radio.apply(AppActions::ClearAll);
                                             let _ = RouterContext::get().replace(Route::Login);
                                         })
-                                        .text("Cerrar sesión"),
+                                        .child(
+                                            label()
+                                                .color(Color::WHITE)
+                                                .width(Size::Fill)
+                                                .font_weight(600)
+                                                .text_align(TextAlign::Left)
+                                                .text("Cerrar sesión"),
+                                        ),
                                 ),
                         )
                     }),

@@ -3,7 +3,7 @@ use std::{process, sync::OnceLock, time::Duration};
 use reqwest::{Client, Response, StatusCode};
 use serde::{Deserialize, de::DeserializeOwned};
 
-use crate::model::login::LoginBody;
+use crate::model::login::{LoginBody, LoginResponse};
 
 fn get_client() -> &'static Client {
     static CLIENT: OnceLock<Client> = OnceLock::new();
@@ -37,16 +37,18 @@ pub async fn auth(url: &str, body: &LoginBody) -> Result<String, String> {
         .json(&body)
         .send()
         .await
-        .map_err(|e| format!("Error: {e}"))?;
+        .map_err(|_e| "No se pudo conectar al servidor.".to_string())?;
 
     let status = response.status();
 
     match status {
         s if s.is_success() => {
-            dbg!(s);
-            Err("COME COLA".to_string())
+            let response: LoginResponse =
+                response.json().await.map_err(|e| format!("Error: {e}"))?;
+            Ok(response.access_token)
         }
         StatusCode::NOT_FOUND => Err("Usuario no existente".to_string()),
+        StatusCode::FORBIDDEN => Err("Credenciales inválidas".to_string()),
         StatusCode::UNAUTHORIZED => Err("Usuario o contraseña incorrectos.".to_string()),
         StatusCode::TOO_MANY_REQUESTS => Err("Demasiados intentos. Intente más tarde.".to_string()),
         _ => Err(match error_detail(response).await {

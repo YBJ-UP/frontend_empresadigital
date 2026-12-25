@@ -166,10 +166,9 @@ impl Component for Login {
                                 .width(Size::Fill)
                                 .on_press(move |_| {
                                     *status.write() = Status::Loading;
-                                    let body = LoginBody::new()
+                                    let body = LoginBody::default()
                                         .email(correo.read().clone())
                                         .password(contrasenna.read().clone());
-                                    dbg!(&body);
                                     let url = radio.read().get_url();
                                     spawn(async move {
                                         let result = auth(url, &body).await;
@@ -177,6 +176,9 @@ impl Component for Login {
                                         match result {
                                             Ok(token) => {
                                                 radio.apply(AppActions::SetToken(token));
+                                                radio.apply(AppActions::SetEmail(
+                                                    correo.read().clone(),
+                                                ));
                                             }
                                             Err(e) => *status.write() = Status::Error(e),
                                         }
@@ -190,7 +192,11 @@ impl Component for Login {
                                 }),
                         )
                         .child(if let Status::Error(e) = &*status.read() {
-                            e.clone().into_element()
+                            label()
+                                .text_align(TextAlign::Center)
+                                .color(Color::RED)
+                                .text(e.clone())
+                                .into_element()
                         } else {
                             "".into_element()
                         }),
