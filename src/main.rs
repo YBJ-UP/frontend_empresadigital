@@ -1,7 +1,10 @@
 use freya::{prelude::*, router::*};
 use front_bdn::Route;
+use tokio::runtime::Builder;
 
 fn main() {
+    let rt = Builder::new_multi_thread().enable_all().build().unwrap();
+    let _rt = rt.enter();
     launch(
         LaunchConfig::new().with_window(
             WindowConfig::new(App::new)

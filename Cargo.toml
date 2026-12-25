@@ -4,9 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-freya = { version = "0.5.4", features = ["icons-lucide", "radio", "router"] }
+freya = { version = "0.5.4", features = ["icons-lucide", "radio", "router", "sdk-tokio"] }
 freya-router = "0.5.4"
+reqwest = { version = "0.13.5", features = ["json"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 time = { version = "0.3.55", features = ["serde"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread"] }
 uuid = { version = "1.29.3", features = ["serde"] }
